@@ -1,0 +1,18 @@
+[
+  {
+    "model": "qwen3-0.6b-q4_k_m.gguf",
+    "reasoning_budget": 0,
+    "resp_s": 2.307,
+    "json_ok": false,
+    "out": "Okay, the user wants me to return only valid JSON with the keys \"sum\" and \"ok\", and the values 42 and true respectively.",
+    "rss_mb": 889.4
+  },
+  {
+    "model": "Qwen3-1.7B-Q4_K_M.gguf",
+    "reasoning_budget": 0,
+    "resp_s": 10.043,
+    "json_ok": true,
+    "out": "```json\n{\n  \"sum\": 42,\n  \"ok\": true\n}\n```",
+    "rss_mb": 2009.9
+  }
+]

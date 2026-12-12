@@ -1,0 +1,37 @@
+{
+  "embedding": {
+    "model": "qwen3-embedding-0.6b-q8_0.gguf",
+    "avail_ram_before_gb": 6.15,
+    "loaded": true,
+    "load_s": 19.61,
+    "embed_5_docs_s": 1.077,
+    "dim": 1024,
+    "repeatability_cos": 1.0,
+    "top_matches": [
+      [
+        0.7984,
+        "SQLite vector database using sqlite-vec for R"
+      ],
+      [
+        0.3709,
+        "Python FastAPI backend server for local AI or"
+      ],
+      [
+        0.3634,
+        "Hindi and English voice assistant with Piper "
+      ]
+    ],
+    "peak_rss_mb": 642.7,
+    "status": "OK"
+  },
+  "vision": {
+    "model": "Qwen2.5-VL-3B-Instruct-Q4_K_M.gguf",
+    "avail_ram_before_gb": 6.06,
+    "loaded": true,
+    "load_s": 31.18,
+    "vision_resp_s": 13.08,
+    "peak_rss_mb": 4106.8,
+    "vision_out": "The image shows a simple color gradient with two distinct colors. The top portion of the image is a bright, solid red, while the bottom portion is a deep, solid blue.",
+    "status": "OK"
+  }
+}

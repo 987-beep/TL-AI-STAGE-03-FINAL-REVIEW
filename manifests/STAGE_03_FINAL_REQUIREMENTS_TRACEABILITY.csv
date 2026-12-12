@@ -1,0 +1,18 @@
+ReqID,Stage,Requirement,Status,EvidenceFile,Notes
+R01,03A,Verify all 19 GGUF headers/tensors/sparse allocation,VERIFIED,_stage03a/03b logs,All 19 GGUF v3 Fits=True Alloc==Bytes
+R02,03A,Verify EXE Authenticode & SHA-256,VERIFIED,STAGE_03A_FINAL_REMEDIATION_REPORT.md,Jan & OpenClaw Valid; OpenJarvis NotSigned (FAIL)
+R03,03B,Benchmark Priority A/B LLMs & tool calling,VERIFIED,_stage03b/benchmarks/llm_results.json,12/12 tested; Qwen2.5-1.5B & Qwen3-0.6B-tools top picks
+R04,03B,Fix Qwen3 thinking-mode JSON truncation,FIXED AND VERIFIED,_stage03_remediation/results/qwen3_nonthinking.json,Qwen3-1.7B passed JSON with --reasoning-budget 0
+R05,03B,Benchmark Embedding & Vision GGUFs,VERIFIED,_stage03b/benchmarks/embed_vision_results.json,Emb 643MB 1.08s; VL-3B 4.1GB 13.08s solo only
+R06,03B,Verify Python 3.14.7 binary wheels & Tauri v2 build,VERIFIED,_stage03b/benchmarks/combined_results.json,11/11 wheels + Tauri 2.13.0 probe 151-284MB RSS
+R07,03C,Reconcile PRD contradictions with benchmarks,FIXED AND VERIFIED,STAGE_03C_FINAL_REMEDIATION_REPORT.md,Kokoro live TTS & combined RAM corrected
+R08,03D,Test YuNet/SFace/MediaPipe on real photos & low light,FIXED AND VERIFIED,_stage03_remediation/results/stage03d_remediation.json,2/2 faces detected; SFace threshold sensitivity documented
+R09,03D,Verify DPAPI + AES-256-GCM + key rotation + secure_delete,FIXED AND VERIFIED,_stage03_remediation/results/stage03d_remediation.json,CryptProtectData + AES-GCM + WAL truncate passed
+R10,03D,Verify physical webcam capture & error recovery,VERIFIED,_stage03d/benchmarks/vision_results.json,Lenovo EasyCamera 5.11 FPS; bad index recovery OK
+R11,03D,Hardware 2D webcam anti-spoofing,BLOCKED,STAGE_03D_FINAL_REMEDIATION_REPORT.md,No IR/depth sensor on Lenovo EasyCamera; convenience-only policy
+R12,03E,Fix Silero VAD v5 speech detection,FIXED AND VERIFIED,_stage03_remediation/scripts/remediate_voice.py,64-sample context window -> max_prob 1.0 (67/104 chunks)
+R13,03E,Remediate Hindi & English local STT,REPLACED AND VERIFIED,_stage03_remediation/results/stage03e_remediation.json,Vosk HI 1.43s exact Devanagari; faster-whisper EN 1.37s
+R14,03E,Verify WeSpeaker ONNX speaker separation,VERIFIED,_stage03e/benchmarks/stage03e_results.json,114-281ms; same 0.63-0.86 vs diff 0.00-0.20
+R15,03E,Local low-latency Hindi neural TTS on i3-6100T,BLOCKED,STAGE_03E_FINAL_REMEDIATION_REPORT.md,Piper HI crashed; Sherpa no frontend; Kokoro RTF 14.57 -> Free Cloud fallback
+R16,03E,Fix combined voice+LLM+Tauri >=3GB RAM floor,FIXED AND VERIFIED,_stage03_remediation/results/stage03e_remediation.json,Sequential swapping kept 4.15-5.01 GB free RAM
+R17,03F-Prep,Verify cross-stage identity/memory/router contracts,VERIFIED,_stage03_remediation/results/cross_stage_integration.json,13/13 integration cases passed

@@ -1,0 +1,75 @@
+{
+  "baseline": {
+    "total_gb": 15.88,
+    "avail_gb": 7.95,
+    "used_pct": 50.0,
+    "cpu_pct": 14.1
+  },
+  "tauri_probe": {
+    "status": "OK",
+    "startup_measure_s": 3.31,
+    "tauri_proc_rss_mb": 151.5,
+    "tauri_proc_rss_after_mb": 283.7,
+    "tauri_child_count": 6,
+    "system_webview2_procs": 12,
+    "system_webview2_total_rss_mb": 591.7
+  },
+  "tests": {
+    "Test_A": {
+      "status": "OK",
+      "llm_latency_s": 0.579,
+      "sqlite_vec_rows": 1,
+      "sys": {
+        "total_gb": 15.88,
+        "avail_gb": 6.86,
+        "used_pct": 56.8,
+        "cpu_pct": 53.1
+      }
+    },
+    "Test_B": {
+      "status": "OK",
+      "whisper_latency_s": 3.106,
+      "llm_latency_s": 0.464,
+      "sys": {
+        "total_gb": 15.88,
+        "avail_gb": 6.81,
+        "used_pct": 57.1,
+        "cpu_pct": 32.8
+      }
+    },
+    "Test_C": {
+      "status": "OK",
+      "page_h1": "TL AI Browser Test",
+      "llm_latency_s": 0.477,
+      "sys": {
+        "total_gb": 15.88,
+        "avail_gb": 6.57,
+        "used_pct": 58.6,
+        "cpu_pct": 45.8
+      }
+    },
+    "Test_D": {
+      "status": "OK",
+      "total_concurrent_s": 2.735,
+      "llm_latency_s": 0.743,
+      "sys": {
+        "total_gb": 15.88,
+        "avail_gb": 6.78,
+        "used_pct": 57.3,
+        "cpu_pct": 33.3
+      }
+    },
+    "Test_E": {
+      "status": "OK",
+      "two_step_agent_s": 0.754,
+      "step1_s": 0.395,
+      "step2_s": 0.359,
+      "sys": {
+        "total_gb": 15.88,
+        "avail_gb": 6.79,
+        "used_pct": 57.3,
+        "cpu_pct": 39.7
+      }
+    }
+  }
+}

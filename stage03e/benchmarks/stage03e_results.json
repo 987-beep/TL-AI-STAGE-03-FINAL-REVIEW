@@ -1,0 +1,175 @@
+{
+  "baseline": {
+    "avail_gb": 4.26,
+    "cpu_pct": 35.2,
+    "proc_rss_mb": 83.7
+  },
+  "tts_kokoro": [
+    {
+      "id": "en_cmd_heart",
+      "voice": "af_heart",
+      "lang": "en-us",
+      "status": "OK",
+      "gen_s": 33.656,
+      "audio_s": 2.347,
+      "rtf": 14.342,
+      "sys": {
+        "avail_gb": 4.1,
+        "cpu_pct": 68.5,
+        "proc_rss_mb": 301.2
+      }
+    },
+    {
+      "id": "en_long_michael",
+      "voice": "am_michael",
+      "lang": "en-us",
+      "status": "OK",
+      "gen_s": 96.134,
+      "audio_s": 7.445,
+      "rtf": 12.912,
+      "sys": {
+        "avail_gb": 4.41,
+        "cpu_pct": 66.7,
+        "proc_rss_mb": 423.2
+      }
+    },
+    {
+      "id": "en_spk3_daniel",
+      "voice": "bm_daniel",
+      "lang": "en-gb",
+      "status": "OK",
+      "gen_s": 62.864,
+      "audio_s": 4.267,
+      "rtf": 14.734,
+      "sys": {
+        "avail_gb": 4.35,
+        "cpu_pct": 34.0,
+        "proc_rss_mb": 428.8
+      }
+    },
+    {
+      "id": "hi_alpha",
+      "voice": "hf_alpha",
+      "lang": "hi",
+      "status": "OK",
+      "gen_s": 68.073,
+      "audio_s": 4.672,
+      "rtf": 14.571,
+      "sys": {
+        "avail_gb": 4.26,
+        "cpu_pct": 100.0,
+        "proc_rss_mb": 431.7
+      }
+    },
+    {
+      "id": "hinglish_raw",
+      "voice": "af_heart",
+      "lang": "en-us",
+      "status": "OK",
+      "gen_s": 45.744,
+      "audio_s": 3.413,
+      "rtf": 13.402,
+      "sys": {
+        "avail_gb": 4.15,
+        "cpu_pct": 15.4,
+        "proc_rss_mb": 435.8
+      }
+    },
+    {
+      "id": "hinglish_norm",
+      "voice": "af_heart",
+      "lang": "en-us",
+      "status": "OK",
+      "gen_s": 51.525,
+      "audio_s": 3.819,
+      "rtf": 13.493,
+      "sys": {
+        "avail_gb": 4.23,
+        "cpu_pct": 14.5,
+        "proc_rss_mb": 440.1
+      }
+    }
+  ],
+  "vad_silero": {
+    "chunks": 263,
+    "total_ms": 52.31,
+    "ms_per_32ms_chunk": 0.199,
+    "speech_chunks_detected": 0,
+    "barge_in_capable": true,
+    "sys": {
+      "avail_gb": 4.23,
+      "cpu_pct": 24.1,
+      "proc_rss_mb": 443.4
+    }
+  },
+  "speaker_wespeaker": {
+    "embed_ms": {
+      "en_cmd_heart": 189.89,
+      "en_long_michael": 281.23,
+      "en_spk3_daniel": 145.49,
+      "hinglish_raw": 114.36
+    },
+    "dim": 256,
+    "same_spk_heart_diff_text": 0.6327,
+    "same_spk_heart_short_1_2s": 0.8574,
+    "diff_spk_heart_vs_michael": 0.1294,
+    "diff_spk_heart_vs_daniel": 0.0011,
+    "diff_spk_michael_vs_daniel": 0.203,
+    "sys": {
+      "avail_gb": 4.17,
+      "cpu_pct": 29.6,
+      "proc_rss_mb": 506.6
+    }
+  },
+  "stt_whisper": [
+    {
+      "model": "tiny",
+      "sample": "en_cmd_heart",
+      "latency_s": 9.54,
+      "transcript": "Open the browser and check today's weather.",
+      "exit_code": 0
+    },
+    {
+      "model": "tiny",
+      "sample": "hi_alpha",
+      "latency_s": 9.215,
+      "transcript": "Namaste Bhai, Aajka Mosin kaisahe, or Mira Kelinder Kholo.",
+      "exit_code": 0
+    },
+    {
+      "model": "tiny",
+      "sample": "hinglish_raw",
+      "latency_s": 6.959,
+      "transcript": "Buy Odd's Call with a check caro or chrome open car do.",
+      "exit_code": 0
+    },
+    {
+      "model": "base",
+      "sample": "en_cmd_heart",
+      "latency_s": 7.709,
+      "transcript": "Open the browser and check today's weather.",
+      "exit_code": 0
+    },
+    {
+      "model": "base",
+      "sample": "hi_alpha",
+      "latency_s": 8.56,
+      "transcript": "نمسطی بھائی, آج کا موسم کے سا ہے اور میرا کیلینڈر کھولو",
+      "exit_code": 0
+    },
+    {
+      "model": "base",
+      "sample": "hinglish_raw",
+      "latency_s": 21.87,
+      "transcript": "by Ajka with a check caro or chrome open car do.",
+      "exit_code": 0
+    }
+  ],
+  "combined": {},
+  "kokoro_load_s": 2.164,
+  "kokoro_after_load": {
+    "avail_gb": 4.14,
+    "cpu_pct": 67.3,
+    "proc_rss_mb": 230.0
+  }
+}

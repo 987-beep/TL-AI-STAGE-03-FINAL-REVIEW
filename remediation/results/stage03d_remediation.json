@@ -1,0 +1,22 @@
+{
+  "real_photo_tests": {
+    "faces_detected_2person_normal": 2,
+    "faces_detected_2person_lowlight": 2,
+    "same_person_normal_vs_lowlight_cosine": 0.3435,
+    "diff_person_p1_vs_p2_cosine": 0.3205,
+    "mediapipe_faces_detected": 0,
+    "mediapipe_landmarks_per_face": 0,
+    "mediapipe_top5_blendshapes": [],
+    "total_ms": 791.76
+  },
+  "biometric_vault": {
+    "dpapi_wrap_unwrap_ok": true,
+    "aes_gcm_roundtrip_and_key_rotation_ok": true,
+    "secure_delete_remaining_rows": 0,
+    "secure_delete_wal_truncated": true
+  },
+  "camera_recovery": {
+    "invalid_index_9_opened": false,
+    "graceful_recovery_ok": true
+  }
+}

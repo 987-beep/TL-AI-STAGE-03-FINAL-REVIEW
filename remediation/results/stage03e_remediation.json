@@ -1,0 +1,94 @@
+{
+  "sherpa_hindi_tts": {
+    "status": "FAILED_NO_FRONTEND",
+    "note": "sherpa-onnx 2.0.4 wheel lacks espeak-ng/phoneme frontend for Devanagari"
+  },
+  "vad_fixed": {
+    "orig_peak": 0.3924,
+    "max_prob": 0.0291,
+    "speech_chunks_gt_0_35": 0,
+    "speech_chunks_gt_0_50": 0,
+    "ms_per_chunk": 0.331
+  },
+  "stt_comparison": [
+    {
+      "engine": "whisper_cpp_tiny",
+      "lang": "en",
+      "wav": "en_cmd_heart_16k.wav",
+      "latency_s": 2.51,
+      "text": "Open the browser and check today's weather."
+    },
+    {
+      "engine": "whisper_cpp_tiny",
+      "lang": "hi",
+      "wav": "hi_alpha_16k.wav",
+      "latency_s": 4.543,
+      "text": "Namaste Bhai, Aajka Mosin kaisahe, or Mira Kelinder Kholo."
+    },
+    {
+      "engine": "whisper_cpp_tiny",
+      "lang": "hi",
+      "wav": "hinglish_raw_16k.wav",
+      "latency_s": 37.482,
+      "text": "By odds call with a check caro or chrome open caro do."
+    },
+    {
+      "engine": "whisper_cpp_base",
+      "lang": "en",
+      "wav": "en_cmd_heart_16k.wav",
+      "latency_s": 5.541,
+      "text": "Open the browser and check today's weather."
+    },
+    {
+      "engine": "whisper_cpp_base",
+      "lang": "hi",
+      "wav": "hi_alpha_16k.wav",
+      "latency_s": 5.873,
+      "text": "نمسطی بھائی, آج کا موسم کے سا ہے اور میرا کیلینڈر کھولو"
+    },
+    {
+      "engine": "whisper_cpp_base",
+      "lang": "hi",
+      "wav": "hinglish_raw_16k.wav",
+      "latency_s": 3.614,
+      "text": "By Ajka with a Check Carro or Chrome Open Card Do."
+    },
+    {
+      "engine": "faster_whisper_tiny_int8",
+      "load_s": 1.49,
+      "lang": "en",
+      "wav": "en_cmd_heart_16k.wav",
+      "latency_s": 1.366,
+      "text": "Open the browser and check today's weather."
+    },
+    {
+      "engine": "faster_whisper_tiny_int8",
+      "load_s": 1.49,
+      "lang": "hi",
+      "wav": "hi_alpha_16k.wav",
+      "latency_s": 1.132,
+      "text": "Namaste Bhai, Aajka Mosun kaisahe, or Mira Kelinder Kholu."
+    },
+    {
+      "engine": "vosk_small_hi_0.22",
+      "load_s": 1.41,
+      "lang": "hi",
+      "wav": "hi_alpha_16k.wav",
+      "latency_s": 1.434,
+      "text": "नमस्ते भाई आज का मौसम कैसा है और मेरा कैलेंडर खोलो"
+    }
+  ],
+  "combined_swapped": {
+    "total_e2e_s": 13.025,
+    "post_stt_avail_gb": 5.01,
+    "post_llm_avail_gb": 4.15,
+    "post_tts_avail_gb": 5.0,
+    "min_avail_gb": 4.15,
+    "stayed_above_3gb": true
+  },
+  "windows_sapi5_tts": {
+    "status": "OK",
+    "gen_s": 2.119,
+    "wav_bytes": 163172
+  }
+}

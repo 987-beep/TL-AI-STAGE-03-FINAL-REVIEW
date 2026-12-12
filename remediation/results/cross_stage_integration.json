@@ -1,0 +1,79 @@
+{
+  "all_passed": true,
+  "total": 13,
+  "passed_count": 13,
+  "cases": {
+    "01_identity_uncertainty": {
+      "passed": true,
+      "detail": {
+        "status": "UNCERTAIN",
+        "active_user": null,
+        "reason": "below_high_threshold"
+      }
+    },
+    "02_multi_person_isolation": {
+      "passed": true,
+      "mems": [
+        "Rahul secret PIN hint"
+      ]
+    },
+    "03_unknown_visitor": {
+      "passed": true,
+      "detail": {
+        "status": "UNKNOWN",
+        "active_user": null,
+        "reason": "unknown_visitor"
+      }
+    },
+    "04_voice_face_disagreement": {
+      "passed": true,
+      "detail": {
+        "status": "CONFLICT",
+        "active_user": null,
+        "reason": "face_voice_disagreement"
+      }
+    },
+    "05_speaker_change": {
+      "passed": true
+    },
+    "06_memory_retrieval": {
+      "passed": true
+    },
+    "07_task_attribution": {
+      "passed": true
+    },
+    "08_worker_crash_degradation": {
+      "passed": true
+    },
+    "09_low_ram_offload": {
+      "passed": true,
+      "detail": {
+        "target": "free_online_api",
+        "provider": "groq_or_gemini_free",
+        "billable": false
+      }
+    },
+    "10_camera_disabled": {
+      "passed": true
+    },
+    "11_mic_disabled": {
+      "passed": true
+    },
+    "12_online_unavailable": {
+      "passed": true,
+      "detail": {
+        "target": "local_gguf",
+        "model": "qwen2.5-1.5b-instruct",
+        "billable": false
+      }
+    },
+    "13_biometric_online_block": {
+      "passed": true,
+      "detail": {
+        "target": "BLOCKED",
+        "billable": false,
+        "reason": "biometric_cannot_leave_device"
+      }
+    }
+  }
+}
