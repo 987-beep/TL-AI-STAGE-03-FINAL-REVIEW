@@ -1,30 +1,15 @@
-Category,Name,SizeBytes,SHA256,License,Disposition,Notes
-GGUF_Model,Qwen3-0.6B-tools-Q4_K_M.gguf,396705344,67EE8CC2B60581F1327112F60038F9F6D037D04FA684646EAB3A46077B8BD011,Apache-2.0,Primary candidate,44.16 tok/s 924MB RSS tool-calling pass
-GGUF_Model,qwen2.5-1.5b-instruct-q4_k_m.gguf,1117320736,6A1A2EB6D15622BF3C96857206351BA97E1AF16C30D7A74EE38970E434E9407E,Apache-2.0,Primary candidate,19.37 tok/s 1.71GB RSS all functional checks pass
-GGUF_Model,qwen3-embedding-0.6b-q8_0.gguf,639150592,EE029816FB9615E361D9E444ABC0059827322E665C3ED9E6BC0531EFE20CDDDA,Apache-2.0,Primary candidate,643MB RSS 1.08s/5 docs 1024-dim
-GGUF_Model,Qwen3-1.7B-Q4_K_M.gguf,1282439264,D2387CA2DBFEE2FFABCE7120D3770DADCA0B293052BC2F0E138FDC940D9BC7B5,Apache-2.0,Primary candidate,15.19 tok/s 2.05GB RSS JSON pass w/ --reasoning-budget 0
-GGUF_Model,Qwen2.5-Coder-1.5B-Instruct-Q3_K_M.gguf,824178784,0C292DAEEC7355C9D695ABF3D7DA336F3766A983762BD4B82FBDAD6D7DBCAC7E,Apache-2.0,Primary candidate,18.24 tok/s 1.20GB RSS JSON pass
-GGUF_Model,Qwen2.5-VL-3B-Instruct-Q4_K_M.gguf,1929901056,D02FE9B69AD8CADBBD228E387667AF66612C44BED29FFC8EB1E7CAF9AC486C12,Qwen-Research/Apache-2.0,Specialist candidate,4.11GB RSS 13.08s solo on-demand vision only
-GGUF_Model,mmproj-Qwen2.5-VL-3B-Instruct-Q8_0.gguf,844757728,980C9B2F78C04E6CFF93D277ADA09E768394F112D75DB3B4E9DEA8A69F9FB904,Qwen-Research/Apache-2.0,Specialist candidate,Required projector for Qwen2.5-VL-3B
-GGUF_Model,phi-4-mini-instruct-q4_k_m.gguf,2491874624,55239FBD0DC947146BE056E7850D2FA3A55D0091AA2CC873767E686C3B15EEED,MIT,Specialist candidate,8.49 tok/s 4.00GB RSS heavy batch only
-GGUF_Model,qwen2.5-coder-3b-instruct-q4_k_m (1).gguf,2104932800,724FB256BEC1FF062B2F65E4569E871AD2E95AB2A3989723D1769C54294730B7,Qwen-Research,Specialist candidate,9.25 tok/s 3.30GB RSS heavy batch only
-GGUF_Model,Qwen2.5-Math-1.5B-Instruct-Q4_K_M.gguf,986048544,336D6F6973034FEA14FAE3164649DD8D81FB1DF06DEE3AA12DE26CFB04715759,Apache-2.0,Experimental,18.10 tok/s 1.71GB RSS
-GGUF_Model,SmolLM2-1.7B-Instruct-Q4_K_M.gguf,1055609824,77665EA4815999596525C636FBEB56BA8B080B46AE85EFEF4F0D986A139834D7,Apache-2.0,Experimental,17.76 tok/s 2.22GB RSS JSON/tool fail
-GGUF_Model,qwen3-0.6b-q4_k_m.gguf,484220160,2DC0EE44EB39790624623CF5E2A8CC21973C4839A67FED406DD3F9B2E6B7F800,Apache-2.0,Rejected,Failed JSON even with --reasoning-budget 0
-GGUF_Model,Qwen3-1.7B-Q3_K_M.gguf,1073242208,79AF9A932C6659AABC06D6560B8404063C79F616B136953370F9C67853E162E0,Apache-2.0,Rejected,Redundant with Q4_K_M
-GGUF_Model,Qwen3-4B-Q4_K_M.gguf,2497280256,7485FE6F11AF29433BC51CAB58009521F205840F5B4AE3A32FA7F92E8534FDF5,Apache-2.0,Rejected,4.50GB RSS 7.78 tok/s too heavy
-GGUF_Model,Qwen3-4B-Q4_K_S.gguf,2383310112,78CEA0CCFD5FD7AF5761F7DFDEEBD2EC8F04328BE0F1E6F70E2213A6F1309BC9,Apache-2.0,Rejected,4.60GB RSS 8.19 tok/s too heavy
-GGUF_Model,Qwen3-ASR-0.6B-Q8_0.gguf,804749536,05C9E10CECB37F6FC0CAC0E786195DBA82F12C15021F0B8A09473DBF3B6F090D,Apache-2.0,Rejected,7.3-7.8GB RSS 27-47s impractical
-GGUF_Model,mmproj-Qwen3-ASR-0.6B-Q8_0.gguf,214392544,3B5E371A03E7D14BC1B5A66F38FF3C5EEC3A99B3F96DEB72B3814DA9ADAFB16D,Apache-2.0,Rejected,Companion to rejected Qwen3-ASR
-GGUF_Model,flux-2-klein-4b-q4_0.gguf,2256889280,9C5939D55E3AC76E3A700029770FCC5E1B873D12C2A6D22C6C3FEC217488E718,FLUX-Custom,Incomplete,KV=0 missing VAE/encoders CPU impractical
-GGUF_Model,flux-2-klein-4b-Q8_0.gguf,4300629440,0BBA6951258EC8F92D51114A8FA13E66828297BFFF58A738F52729B3EF66FA28,FLUX-Custom,Incomplete,KV=0 missing VAE/encoders CPU impractical
-Runtime,llama-b13171-bin-win-cpu-x64.zip,25741203,5d91f747a77f5418ba825ec7f6b7a51c31fdbada720a51ad6ba3c3982525fbef,MIT,Primary candidate,Verified GitHub digest match
-Runtime,whisper-bin-x64.zip (b5907),9168428,ecca07b277d943e9b9f4712856a144b857271a6b333104e511e1988e80db582b,MIT,Specialist candidate,Verified GitHub digest match
-Runtime,piper_windows_amd64.zip (2023.11.14-2),22477236,f3c58906402b24f3a96d92145f58acba6d86c9b5db896d207f78dc80811efcea,MIT,Primary candidate (EN only),EN RTF 0.297; HI crashed 0xC0000409
-Vision_Model,face_detection_yunet_2023mar.onnx,232589,8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4,MIT,Primary candidate,15.8-17.8ms CPU 2/2 real photo detection
-Vision_Model,face_recognition_sface_2021dec.onnx,38696353,0ba9fbfa01b5270c96627c4ef784da859931e02f04419c829e83484087c34e79,Apache-2.0,Primary candidate,Requires well-lit front crops & >=0.45 threshold
-Vision_Model,face_landmarker.task,3758596,64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff,Apache-2.0,Primary candidate,7.97ms CPU 52 blendshapes
-Voice_Model,silero_vad.onnx,2204103,f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31,MIT,Primary candidate,0.20ms/chunk w/ 64-sample context
-Voice_Model,voxceleb_resnet34_LM.onnx,26530309,7bb2f06e9df17cdf1ef14ee8a15ab08ed28e8d0ef5054ee135741560df2ec068,Apache-2.0 / CC-BY-4.0,Primary candidate,114-281ms same 0.63-0.86 vs diff 0.00-0.20
-Voice_Model,vosk-model-small-hi-0.22.zip,44458845,7c50a10866889f0ac21d912c20537a055a597ed09fc1d3e5bcd798f9f0017e48,Apache-2.0,Primary candidate (HI STT),1.434s exact Devanagari Hindi STT
-Voice_Model,kokoro-v1.0.int8.onnx,114119327,ae315a79b623f244700e4afb9246c46a26066782e049ba174bf3ba433970ee9c,Apache-2.0,Rejected (Live CPU),RTF 12.9-14.7 too slow for live chat on i3-6100T
+asset_name,category,version_or_quant,status,measured_metrics,notes
+Qwen3-0.6B-tools-Q4_K_M.gguf,LLM,Q4_K_M,ELIGIBLE_PRIMARY_ROUTER,933.7 MB RSS | 32.51 tok/s | 3.45 GB free RAM,Requires --reasoning-budget 0; fails strict arithmetic
+qwen2.5-1.5b-instruct-q4_k_m.gguf,LLM,Q4_K_M,ELIGIBLE_GATED,1704.5 MB RSS | 4/4 JSON/tool/inst pass | 2.38 GB free RAM,Requires >=3.0 GB pre-load RAM gate
+Qwen3-1.7B-Q4_K_M.gguf,LLM,Q4_K_M,GATED_TIMEOUT_RISK,Timed out 46.028s under ~3.8 GB free RAM,Blocked when host free RAM is constrained
+Qwen2.5-VL-3B-Instruct-Q4_K_M.gguf,VLM,Q4_K_M,ELIGIBLE_ONDEMAND,~4.1 GB RSS | ~13s,Mutually exclusive with other LLMs
+flux-2-klein-4b-*,ImageGen,GGUF,BLOCKED_INCOMPLETE,Not executed,Missing companion diffusion/VAE/text-encoder files
+face_detection_yunet_2023mar.onnx,Vision,2023mar,VERIFIED,2/2 faces normal & 0.45x low-light,OpenCV 5.1.0.95
+face_recognition_sface_2021dec.onnx,Vision,2021dec,VERIFIED_WITH_LIMITS,0.9263 single-face vs 0.3209 unknown; 0.3435 on 0.45x comp,No 2D anti-spoofing; multi-user calibration deferred
+face_landmarker.task,Vision,MediaPipe 1.4.0,FIXED_AND_VERIFIED,2/2 faces | 478 landmarks | ~25ms,Requires YuNet-crop + upscale >=256px
+silero_vad.onnx,Voice_VAD,v5,FIXED_AND_VERIFIED,0/32 silence | 67/105 mixed | 0.35-0.42 ms/chunk,Requires [1 576] input (64-sample context + 512 chunk)
+faster-whisper-tiny-int8,Voice_STT,1.2.1 int8,VERIFIED_EN,0.845s EN | degraded Hinglish,Pass numpy array directly (PyAV Python 3.14 workaround)
+vosk-model-small-hi-0.22,Voice_STT,0.3.41,VERIFIED_HI,1.551s HI Devanagari | degraded Hinglish,Best local pure-Hindi STT
+en_US-lessac-medium.onnx,Voice_TTS,Piper 2023.11.14-2,VERIFIED_EN,RTF 0.612 | 2.048s gen,Primary local EN TTS
+vits-piper-hi_IN-pratham-medium-int8,Voice_TTS,sherpa-onnx 2.0.4,BLOCKED_NO_FRONTEND,0 samples generated,PyPI wheel lacks espeak-ng Devanagari frontend
+OpenJarvis_x64-setup.exe,Installer,Unsigned,EXCLUDED_QUARANTINED,Authenticode failed,Must not execute

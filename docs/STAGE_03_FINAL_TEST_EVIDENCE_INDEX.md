@@ -1,13 +1,21 @@
 # STAGE 03 — FINAL TEST EVIDENCE INDEX
 
-| Stage | Artifact / Raw JSON / Script | What It Establishes |
-|---|---|---|
-| **03B** | `_stage03b/benchmarks/run_llm_suite.py` & `llm_results.json` | 12 Priority A/B LLMs, tok/s, TTFT, RSS, JSON, tool calling |
-| **03B** | `_stage03b/benchmarks/run_embed_vision.py` & `embed_vision_results.json` | `qwen3-embedding-0.6b` (`1.08s`, `643MB`) & `Qwen2.5-VL-3B` (`4.1GB`, `13.08s`) |
-| **03B** | `_stage03b/benchmarks/run_combined_suite.py` & `combined_results.json` | Tauri `2.13.0` probe (`151-284MB`) + Combined Tests A–E (`6.57-6.86GB` free) |
-| **03D** | `_stage03d/benchmarks/run_vision_bench.py` & `vision_results.json` | `Lenovo EasyCamera` `5.11 FPS`, YuNet/SFace/MediaPipe, Tests A–G |
-| **03E** | `_stage03e/benchmarks/run_voice_bench_03e.py` & `stage03e_results.json` | Kokoro `RTF 13-15`, WeSpeaker `0.63-0.86` vs `0.00-0.20`, Silero VAD |
-| **Rem 03B** | `_stage03_remediation/scripts/retest_qwen3_nonthinking.py` & `qwen3_nonthinking.json` | `Qwen3-1.7B` JSON pass with `--reasoning-budget 0` |
-| **Rem 03D** | `_stage03_remediation/scripts/remediate_vision.py` & `stage03d_remediation.json` | Real-photo 2-person/low-light, DPAPI+AES-GCM+rotation+`secure_delete` |
-| **Rem 03E** | `_stage03_remediation/scripts/remediate_voice.py` & `stage03e_remediation.json` | `vosk-small-hi` `1.43s` exact HI, `faster-whisper` `1.37s`, `combined_swapped >= 4.15GB` free |
-| **Integ** | `_stage03_remediation/scripts/test_cross_stage_integration.py` & `cross_stage_integration.json` | `13/13` cross-stage identity, memory, crash, RAM & zero-spend tests |
+## 1. Fresh v2 Remediation Scripts & Raw JSON Results (Executed 2026-12-12)
+- `remediation/scripts/run_voice_remediation_v2.py` -> `remediation/results/stage03e_remediation_v2.json`
+  - Silero VAD v5 schema & 6 fixture runs (silence, raw speech, normalized speech, mixed speech/silence, low-amp unnormalized, low-amp normalized)
+  - Sherpa-ONNX Hindi TTS check (`FAILED_NO_FRONTEND`), Piper EN (`RTF=0.612`), Windows SAPI5 (`0.954s`)
+  - STT comparison (`whisper_cpp_tiny`, `whisper_cpp_base`, `faster_whisper_tiny_int8`, `vosk_small_hi_0.22`) across EN, HI, Hinglish
+  - Audio error recovery & combined E2E pipeline
+- `remediation/scripts/run_vision_remediation_v2.py` -> `remediation/results/stage03d_remediation_v2.json`
+  - YuNet + SFace 2-person normal vs `0.45x` low-light
+  - MediaPipe diagnosis (`comp_2` 0-face root cause + YuNet-crop `>= 256px` fix)
+  - Biometric vault (DPAPI, AES-256-GCM tamper `InvalidTag`, key rotation `v1->v2`, `secure_delete`, `wal_checkpoint(TRUNCATE)`)
+  - Camera index 99 error recovery
+- `remediation/scripts/run_model_remediation_v2.py` -> `remediation/results/stage03b_model_remediation_v2.json`
+  - `Qwen3-0.6B-tools-Q4_K_M`, `qwen2.5-1.5b-instruct-q4_k_m`, `Qwen3-1.7B-Q4_K_M` across unconstrained JSON, schema-constrained JSON, `tool_calls`, and instruction following
+- `remediation/scripts/run_live_integration_v2.py` -> `remediation/results/live_integration_v2.json`
+  - Live service-level integration: Vision+Vault worker, `sqlite-vec` per-user isolation, `VAD -> STT -> llama-server -> Piper EN`, and failure recovery
+
+## 2. Historical Baseline & Earlier Remediation Artifacts (Preserved for Auditability)
+- `stage03b/benchmarks/*`, `stage03d/benchmarks/*`, `stage03e/benchmarks/*`
+- `remediation/scripts/retest_qwen3_nonthinking.py`, `remediate_vision.py`, `remediate_voice.py` (historical buggy 512-sample VAD), `test_cross_stage_integration.py` (simulated contract checks)

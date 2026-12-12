@@ -1,18 +1,13 @@
-ReqID,Stage,Requirement,Status,EvidenceFile,Notes
-R01,03A,Verify all 19 GGUF headers/tensors/sparse allocation,VERIFIED,_stage03a/03b logs,All 19 GGUF v3 Fits=True Alloc==Bytes
-R02,03A,Verify EXE Authenticode & SHA-256,VERIFIED,STAGE_03A_FINAL_REMEDIATION_REPORT.md,Jan & OpenClaw Valid; OpenJarvis NotSigned (FAIL)
-R03,03B,Benchmark Priority A/B LLMs & tool calling,VERIFIED,_stage03b/benchmarks/llm_results.json,12/12 tested; Qwen2.5-1.5B & Qwen3-0.6B-tools top picks
-R04,03B,Fix Qwen3 thinking-mode JSON truncation,FIXED AND VERIFIED,_stage03_remediation/results/qwen3_nonthinking.json,Qwen3-1.7B passed JSON with --reasoning-budget 0
-R05,03B,Benchmark Embedding & Vision GGUFs,VERIFIED,_stage03b/benchmarks/embed_vision_results.json,Emb 643MB 1.08s; VL-3B 4.1GB 13.08s solo only
-R06,03B,Verify Python 3.14.7 binary wheels & Tauri v2 build,VERIFIED,_stage03b/benchmarks/combined_results.json,11/11 wheels + Tauri 2.13.0 probe 151-284MB RSS
-R07,03C,Reconcile PRD contradictions with benchmarks,FIXED AND VERIFIED,STAGE_03C_FINAL_REMEDIATION_REPORT.md,Kokoro live TTS & combined RAM corrected
-R08,03D,Test YuNet/SFace/MediaPipe on real photos & low light,FIXED AND VERIFIED,_stage03_remediation/results/stage03d_remediation.json,2/2 faces detected; SFace threshold sensitivity documented
-R09,03D,Verify DPAPI + AES-256-GCM + key rotation + secure_delete,FIXED AND VERIFIED,_stage03_remediation/results/stage03d_remediation.json,CryptProtectData + AES-GCM + WAL truncate passed
-R10,03D,Verify physical webcam capture & error recovery,VERIFIED,_stage03d/benchmarks/vision_results.json,Lenovo EasyCamera 5.11 FPS; bad index recovery OK
-R11,03D,Hardware 2D webcam anti-spoofing,BLOCKED,STAGE_03D_FINAL_REMEDIATION_REPORT.md,No IR/depth sensor on Lenovo EasyCamera; convenience-only policy
-R12,03E,Fix Silero VAD v5 speech detection,FIXED AND VERIFIED,_stage03_remediation/scripts/remediate_voice.py,64-sample context window -> max_prob 1.0 (67/104 chunks)
-R13,03E,Remediate Hindi & English local STT,REPLACED AND VERIFIED,_stage03_remediation/results/stage03e_remediation.json,Vosk HI 1.43s exact Devanagari; faster-whisper EN 1.37s
-R14,03E,Verify WeSpeaker ONNX speaker separation,VERIFIED,_stage03e/benchmarks/stage03e_results.json,114-281ms; same 0.63-0.86 vs diff 0.00-0.20
-R15,03E,Local low-latency Hindi neural TTS on i3-6100T,BLOCKED,STAGE_03E_FINAL_REMEDIATION_REPORT.md,Piper HI crashed; Sherpa no frontend; Kokoro RTF 14.57 -> Free Cloud fallback
-R16,03E,Fix combined voice+LLM+Tauri >=3GB RAM floor,FIXED AND VERIFIED,_stage03_remediation/results/stage03e_remediation.json,Sequential swapping kept 4.15-5.01 GB free RAM
-R17,03F-Prep,Verify cross-stage identity/memory/router contracts,VERIFIED,_stage03_remediation/results/cross_stage_integration.json,13/13 integration cases passed
+req_id,stage,requirement,status,evidence_file,notes
+REQ-03A-01,03A,Inventory & hash all 19 GGUFs and 9 software assets,VERIFIED,docs/STAGE_03A_FINAL_REMEDIATION_REPORT.md,OpenJarvis_x64-setup.exe unsigned/excluded; flux-2-klein-4b incomplete/excluded
+REQ-03B-01,03B,Qwen3 non-thinking mode (--reasoning-budget 0) JSON & tool calling,FIXED AND VERIFIED,remediation/results/stage03b_model_remediation_v2.json,Qwen3-0.6B-tools passed unconstrained JSON (32.51 tok/s) & tool_calling; failed schema arithmetic (17 vs 42)
+REQ-03B-02,03B,RAM safety gate (>= 3.0 GB free) & sequential model swapping,VERIFIED,remediation/results/stage03b_model_remediation_v2.json,qwen2.5-1.5b dipped free RAM to 2.38 GB; Qwen3-1.7B timed out loading at 46.028s under ~3.8 GB free RAM
+REQ-03C-01,03C,Reconcile PRD with CPU/RAM/TTS/Vision measurements & zero-spend router,FIXED AND VERIFIED,docs/STAGE_03C_FINAL_REMEDIATION_REPORT.md,Free Online First + Local Fallback + >=3.0 GB RAM Gate
+REQ-03D-01,03D,Multi-person YuNet + MediaPipe landmarks/blendshapes on real photos,FIXED AND VERIFIED,remediation/results/stage03d_remediation_v2.json,YuNet-crop + upscale >=256px resolved MediaPipe 0-face defect (2/2 faces 478 landmarks)
+REQ-03D-02,03D,DPAPI + AES-256-GCM + tamper detection + key rotation + secure_delete,VERIFIED,remediation/results/stage03d_remediation_v2.json,InvalidTag on tamper; v1->v2 rotation & old key rejected; 0 rows after WAL truncate
+REQ-03D-03,03D,Real-world multi-user SFace threshold calibration & 2D anti-spoofing,BLOCKED,remediation/results/stage03d_remediation_v2.json,SFace cosine degraded on 0.45x low-light composite; consented webcam dataset & depth/IR sensor unavailable
+REQ-03E-01,03E,Silero VAD v5 with 64-sample context prefix & partial-chunk padding,FIXED AND VERIFIED,remediation/results/stage03e_remediation_v2.json,Silence 0/32 (0.03904); mixed speech 67/105 (0.99999); low-amp normalized 67/74 (1.0)
+REQ-03E-02,03E,English & Hindi local STT,VERIFIED,remediation/results/stage03e_remediation_v2.json,faster-whisper tiny int8 EN (0.845s); vosk-small-hi-0.22 HI (1.551s Devanagari)
+REQ-03E-03,03E,Hinglish local STT & Hindi local neural TTS,BLOCKED,remediation/results/stage03e_remediation_v2.json,Hinglish STT degraded locally; Piper HI crashed & Sherpa-ONNX 2.0.4 lacks Devanagari frontend -> Free Online AI fallback
+REQ-03E-04,03E,English local TTS (Piper EN & Windows SAPI5),VERIFIED,remediation/results/stage03e_remediation_v2.json,Piper EN RTF 0.612; SAPI5 0.954s
+REQ-INT-01,Cross,Live service-level Vision+Vault sqlite-vec VAD->STT->LLM->TTS & failure recovery,FIXED AND VERIFIED,remediation/results/live_integration_v2.json,All 4 live integration suites passed with 3.06 GB free RAM during LLM

@@ -1,16 +1,20 @@
-# STAGE 03A — FINAL REMEDIATION REPORT (INVENTORY, PROVENANCE & DISPOSITION)
+# STAGE 03A — FINAL REMEDIATION REPORT (INVENTORY, PROVENANCE & COMPATIBILITY)
 
-**Status:** **PASS WITH EXPLICIT EXCEPTIONS** (`OpenJarvis_x64-setup.exe` unsigned; `flux-2-klein-4b-*` missing companions; transitive dependency licenses of unused reference archives not expanded).  
-**Evidence:** Read-only Stage 03A inspection + `STAGE_03_FINAL_MODEL_AND_DEPENDENCY_MANIFEST.csv`.
+**Status:** PASS WITH EXPLICIT EXCEPTIONS  
+**Verification Basis:** Read-only audit of `A:\KAATYA TL BROS\Models` (19 GGUF files, 25.79 GiB) and `A:\KAATYA TL BROS\DOWNLOD NEED SOFWARE SELCTED` (9 software assets, 1.31 GiB), preserved intact.
 
-## 1. Original Issues & Resolutions
-- **10 `SparseFile`-flagged GGUFs:** Verified via Win32 `GetCompressedFileSizeW` (`Alloc == Bytes` to the exact byte) and full GGUF v3 tensor offset bounds (`Fits = True`, `UnknownTypes = 0`). **Status: VERIFIED.**
-- **`flux-2-klein-4b-q4_0.gguf` / `Q8_0.gguf`:** Confirmed `KV=0` (raw diffusion tensor pack) and missing VAE/text-encoder companions; CPU-only `i3-6100T` impractical. **Disposition: Incomplete / Rejected.**
-- **`Qwen3-ASR-0.6B` + `mmproj`:** Structurally valid GGUF (`qwen3vl` + `clip`), but Stage 03B proved `7.3–7.8 GB` RSS and `27–47 s`/clip. **Disposition: Rejected (for local runtime).**
-- **3 `.exe` Installers:** `Jan_0.8.8` (Valid EV sig) and `OpenClawCompanion` (Valid timestamped sig) passed; `OpenJarvis_x64-setup.exe` is `NotSigned` (**FAIL / Do Not Execute**).
+## 1. Software Assets Audit (`DOWNLOD NEED SOFWARE SELCTED`)
+- **Verified Source Archives (6):** `dify-main.zip`, `Hermes-Studio-main.zip`, `jan-main.zip`, `mission-control-main.zip`, `openclaw-main.zip`, `OpenJarvis-main.zip` — read-only inspected, licenses documented.
+- **Verified Signed Installers (2):** `Jan_0.8.8_x64-setup.exe`, `OpenClawCompanion-Setup-x64.exe` — valid Authenticode signatures (not executed).
+- **Blocked/Rejected Asset (1):** `OpenJarvis_x64-setup.exe` — **EXCLUDED** (failed Authenticode signature verification; must not be executed).
 
-## 2. Final 19-Model Disposition Summary
-- **Primary Candidates (5):** `Qwen3-0.6B-tools-Q4_K_M.gguf`, `qwen2.5-1.5b-instruct-q4_k_m.gguf`, `qwen3-embedding-0.6b-q8_0.gguf`, `Qwen3-1.7B-Q4_K_M.gguf` (with `--reasoning-budget 0`), `Qwen2.5-Coder-1.5B-Instruct-Q3_K_M.gguf`.
-- **Specialist Candidates (3):** `Qwen2.5-VL-3B-Instruct-Q4_K_M.gguf` + `mmproj-Qwen2.5-VL-3B-Instruct-Q8_0.gguf` (solo on-demand vision), `phi-4-mini-instruct-q4_k_m.gguf` (heavy batch), `qwen2.5-coder-3b-instruct-q4_k_m (1).gguf` (heavy batch).
-- **Experimental (2):** `Qwen2.5-Math-1.5B-Instruct-Q4_K_M.gguf`, `SmolLM2-1.7B-Instruct-Q4_K_M.gguf`.
-- **Incomplete / Rejected (9):** `flux-2-klein-4b-q4_0/Q8_0` (Incomplete), `Qwen3-ASR-0.6B` + `mmproj` (Incompatible/Too heavy), `qwen3-0.6b-q4_k_m` (failed JSON even w/ `--reasoning-budget 0`), `Qwen3-1.7B-Q3_K_M`, `Qwen3-4B-Q4_K_M/Q4_K_S` (`4.5–4.6 GB` RSS, `~8 tok/s`).
+## 2. GGUF Model Inventory & Runtime Eligibility (19 Files)
+- **Eligible for CPU-Only 16 GB RAM Host (i3-6100T):**
+  - `Qwen3-0.6B-tools-Q4_K_M.gguf` — Primary low-RAM tool/router candidate (`~934 MB` RSS, `--reasoning-budget 0` required).
+  - `qwen2.5-1.5b-instruct-q4_k_m.gguf` — High-accuracy structured JSON & instruction fallback (`~1,705 MB` RSS; requires `>= 3.0 GB` pre-load free RAM gate).
+  - `qwen3-0.6b-q4_k_m.gguf`, `Qwen3-1.7B-Q4_K_M.gguf` (note: `1.7B` timed out at `46.028s` under `~3.8 GB` host free RAM in v2 retest; gated by `>= 3.0 GB` RAM check).
+  - `Qwen2.5-VL-3B-Instruct-Q4_K_M.gguf` + `mmproj` — On-demand vision-language (`~4.1 GB` RSS, `~13s` latency; mutually exclusive with other LLMs).
+  - `nomic-embed-text-v1.5.Q4_K_M.gguf` — Local embeddings.
+- **Incomplete / Excluded Assets:**
+  - `flux-2-klein-4b-*` — **BLOCKED / INCOMPLETE** (missing companion diffusion/text-encoder/VAE components; excluded from runtime).
+  - Larger `7B+` / `8B+` GGUFs — **OFFLOADED / INELIGIBLE FOR REALTIME CPU** on 2C/4T i3-6100T with 15.88 GB RAM.

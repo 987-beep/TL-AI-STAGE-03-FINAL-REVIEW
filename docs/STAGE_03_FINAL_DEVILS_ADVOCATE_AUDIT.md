@@ -1,8 +1,16 @@
 # STAGE 03 — FINAL DEVIL'S ADVOCATE AUDIT
 
-1. **Local Hindi TTS Still Unsolved at Low CPU RTF:** `piper.exe` Hindi crashed (`0xC0000409`), `sherpa-onnx 2.0.4` wheel lacked Devanagari phoneme frontend, and `Kokoro int8` ran at `RTF 14.57` (`68 s`). *Mitigation:* Explicitly marked **BLOCKED** locally; use **Free Online TTS** (`Gemini Flash TTS`) when online and `Piper EN` / `Windows SAPI5` / pre-cached clips locally.
-2. **Real-Photo `SFace` Low-Light Sensitivity:** On `320×320` resized/low-light (`45%`) faces, `SFace` cosine dropped to `0.3435` vs `0.3205`. *Mitigation:* Enforce well-lit frontal enrollment crops + CLAHE normalization + `>= 0.45` high threshold; uncertain matches never unlock private memory.
-3. **2D Webcam Anti-Spoofing Impossible on `Lenovo EasyCamera`:** Marked **BLOCKED**; face ID is convenience-only, never high-security auth.
-4. **Python 3.14 `PyAV` Breakage in `faster-whisper 1.2.1`:** `decode_audio` raises `TypeError: metadata_errors`. *Mitigation:* Verified workaround passing pre-decoded `numpy` float32 arrays directly.
-5. **Combined RAM Exhaustion (`2.22 GB`):** *Mitigation:* Verified sequential worker swapping (`combined_swapped` maintained **`4.15–5.01 GB` free RAM**).
-6. **Hinglish & Indian-Accented Live Mic Speech:** Only synthetic/TTS speech was tested (privacy rule); real human Hinglish & live-mic AEC remain Stage 04 user-consented calibration items.
+**Auditor Posture:** Adversarial technical review of all Stage 03A–03E remediation claims, scripts, and raw JSON outputs.
+
+## 1. Critical Defects Caught & Fixed in This Remediation Pass
+1. **Silero VAD v5 Mismatch (RESOLVED):** Prior `remediate_voice.py` passed 512-sample chunks without the 64-sample context prefix, producing `max_prob=0.0291` (`0` speech chunks) despite the report claiming `67/104` and `max_prob=1.0`. Fixed in `run_voice_remediation_v2.py` (`[1, 576]` input, partial-chunk padding, state carry-over); verified `0/32` on silence (`0.03904`) and `67/105` on mixed speech (`0.99999`).
+2. **MediaPipe Multi-Person Failure on `comp_2` (RESOLVED):** Prior `remediate_vision.py` returned `0` faces from MediaPipe on `640x320` `comp_2`. Diagnosed as BlazeFace short-range failure on small/downscaled faces; fixed via **YuNet-crop + upscale (`>= 256px`) -> MediaPipe**, yielding `2/2` faces (`478` landmarks, `52` blendshapes each).
+3. **Qwen3 Reasoning Budget Omission (RESOLVED):** `run_voice_remediation_v2.py` omitted `--reasoning-budget 0`, causing `Qwen3-0.6B-tools` to emit empty `content` at `max_tokens=24`. Confirmed in `run_model_remediation_v2.py` and `run_live_integration_v2.py` that `--reasoning-budget 0` restores non-empty JSON/text output.
+4. **Simulated vs Live Cross-Stage Tests (RESOLVED):** Prior `test_cross_stage_integration.py` simulated `resolve_identity` and `route_model`. Replaced with live service-level execution in `run_live_integration_v2.py`.
+
+## 2. Unresolved Real-World Risks & Honest Limitations (Do Not Overclaim)
+1. **Small-Model Reasoning Ceiling:** `Qwen3-0.6B-tools` failed `schema_constrained_json` arithmetic (`17` instead of `42`) and `instruction_following` word-count rules. It is suitable for routing/tool-dispatch, NOT reliable arithmetic or strict instruction adherence.
+2. **Tight Host RAM Headroom (`15.88 GB` total):** Under real Windows background load (~3.8–4.1 GB free), `qwen2.5-1.5b-instruct` dropped free RAM to `2.38 GB` (< `3.0 GB` gate) and `Qwen3-1.7B` timed out loading (`46.028s`). Only `Qwen3-0.6B-tools` (`~934 MB` RSS) consistently stays near/above `3.0 GB` free (`3.06–3.45 GB` measured).
+3. **SFace Low-Light Degradation on Small Faces:** On `640x320` `0.45x` darkened composite, `same_p1` cosine dropped to `0.3435` and `same_p2` to `0.175` (vs `diff` `0.3205`), whereas single `320x320` aligned face scored `0.9263` vs `0.3209`. Real-world multi-user thresholds remain **BLOCKED / UNVALIDATED** without consented target-webcam data.
+4. **Hinglish STT & Hindi Local Neural TTS:** All local tiny/small STT models failed Hinglish code-switching (`hinglish_raw_16k.wav`), and local Hindi neural TTS (`Piper HI` crash, `Sherpa-ONNX` missing Devanagari frontend, `Kokoro` `13–14x` RTF) is **BLOCKED** locally; Free Online AI fallback is mandatory for Hindi/Hinglish voice quality.
+5. **No 2D Anti-Spoofing:** `YuNet/SFace` cannot block printed photos or phone screens.

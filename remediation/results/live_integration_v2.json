@@ -1,0 +1,39 @@
+{
+  "execution_mode": "LIVE_SERVICE_INTEGRATION",
+  "ram_gate_gb": 3.0,
+  "tests": {
+    "live_vision_biometric_vault": {
+      "rc": 0,
+      "elapsed_s": 11.918,
+      "output": {
+        "enrolled_match_cosine": 0.9263,
+        "unknown_cosine": 0.3209,
+        "identity_resolved_known": true,
+        "identity_rejected_unknown": true,
+        "camera_99_handled": true
+      }
+    },
+    "live_sqlite_vec_isolation": {
+      "user_01_results": [
+        "User 01 prefers concise Hindi-English replies."
+      ],
+      "leaked_user_02": false,
+      "passed": true
+    },
+    "live_vad_stt_llm_tts": {
+      "vad_speech_chunks": 67,
+      "stt_transcript": "Open the browser and check today's weather.",
+      "llm_schema_json_ok": true,
+      "llm_reply": "Open the browser and check today's weather. Please be concise.",
+      "tts_rc": 0,
+      "tts_bytes": 174356,
+      "avail_pre_llm_gb": 4.11,
+      "avail_during_llm_gb": 3.06,
+      "ram_gate_passed": true
+    },
+    "live_failure_recovery": {
+      "missing_model_nonzero_exit": true,
+      "malformed_json_caught": true
+    }
+  }
+}

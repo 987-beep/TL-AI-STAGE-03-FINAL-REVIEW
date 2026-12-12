@@ -1,0 +1,99 @@
+[
+  {
+    "model": "Qwen3-0.6B-tools-Q4_K_M.gguf",
+    "extra_args": [
+      "--reasoning-budget",
+      "0"
+    ],
+    "tests": {
+      "unconstrained_json": {
+        "ok": true,
+        "resp_s": 0.893,
+        "tok_s": 32.51,
+        "raw": "```json\n{\"sum\": 42, \"ok\": true}\n```"
+      },
+      "schema_constrained_json": {
+        "ok": false,
+        "resp_s": 1.998,
+        "tok_s": 15.33,
+        "raw": "{\n  \"sum\": 17,\n  \"ok\": true\n}"
+      },
+      "tool_calling": {
+        "tool_call_ok": true,
+        "no_tool_resist_ok": true,
+        "resp_s": 3.241,
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "calc_sum",
+              "arguments": "{\"a\": 19, \"b\": 23}"
+            },
+            "id": "A0ncIGTYZoj8G2PuOLUBixclTZPUzSxL"
+          }
+        ]
+      },
+      "instruction_following": {
+        "ok": false,
+        "bullet_count": 3,
+        "resp_s": 1.839,
+        "raw": "- Local AI privacy is being safeguarded through transparent data handling.  \n- AI models are trained on diverse, unfiltered data sets.  \n- Privacy-first design is prioritized across all deployment channels."
+      }
+    },
+    "load_s": 2.11,
+    "rss_mb": 933.7,
+    "avail_ram_gb": 3.45
+  },
+  {
+    "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "extra_args": [],
+    "tests": {
+      "unconstrained_json": {
+        "ok": true,
+        "resp_s": 8.77,
+        "tok_s": 4.02,
+        "raw": "```json\n{\n  \"sum\": 42,\n  \"ok\": true\n}\n```"
+      },
+      "schema_constrained_json": {
+        "ok": true,
+        "resp_s": 2.782,
+        "tok_s": 15.7,
+        "raw": "{\n  \"sum\": 42,\n  \"ok\": true\n}"
+      },
+      "tool_calling": {
+        "tool_call_ok": true,
+        "no_tool_resist_ok": true,
+        "resp_s": 11.02,
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "calc_sum",
+              "arguments": "{\"a\": 19, \"b\": 23}"
+            },
+            "id": "rTSEoDMApJK7AaUqOZ2sxMEENURPthPl"
+          }
+        ]
+      },
+      "instruction_following": {
+        "ok": true,
+        "bullet_count": 3,
+        "resp_s": 9.627,
+        "raw": "- Ensure data is encrypted before transmission.\n- Implement strict access controls for AI systems.\n- Regularly audit AI systems for privacy compliance."
+      }
+    },
+    "load_s": 13.647,
+    "rss_mb": 1704.5,
+    "avail_ram_gb": 2.38
+  },
+  {
+    "model": "Qwen3-1.7B-Q4_K_M.gguf",
+    "extra_args": [
+      "--reasoning-budget",
+      "0"
+    ],
+    "tests": {},
+    "load_s": 46.028,
+    "error": "Server failed to become ready"
+  }
+]
